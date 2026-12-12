@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="card">
+        <h3>{{ track[1] }} <span class="badge {{ track[3] }}">{{ track[3] }}</span></h3>
+        <p>City: {{ track[2] }}</p>
+        <a href="{{ url_for('tracks.home') }}">Back</a>
+    </div>
+
+    <div class="card">
+        <h4>Submit Complaint</h4>
+        <form method="POST">
+            <input type="text" name="user_name" placeholder="Your Name" required>
+            <textarea name="message" placeholder="Write issue..." required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <h4>Public Reports</h4>
+    {% for c in complaints %}
+        <div class="card"><b>{{ c.user_name }}:</b> {{ c.message }}</div>
+    {% else %}
+        <p>No reports yet.</p>
+    {% endfor %}
+{% endblock %}

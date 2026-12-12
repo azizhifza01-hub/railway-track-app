@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+    <h3>Railway Tracks Status</h3>
+
+    {% if session.get('admin') %}
+    <div class="card">
+        <h4>Add New Track</h4>
+        <form action="{{ url_for('tracks.add_track') }}" method="POST">
+            <input type="text" name="track_name" placeholder="Track Name" required>
+            <input type="text" name="city" placeholder="City" required>
+            <select name="status">
+                <option value="Clear">Clear</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Blocked">Blocked</option>
+            </select>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% for t in tracks %}
+    <div class="card">
+        <a href="{{ url_for('tracks.track_detail', track_id=t[0]) }}">{{ t[1] }}</a>
+        <span class="badge {{ t[3] }}">{{ t[3] }}</span>
+        <p>City: {{ t[2] }}</p>
+
+        {% if session.get('admin') %}
+        <form action="{{ url_for('tracks.update_status', track_id=t[0]) }}" method="POST">
+            <select name="status">
+                <option value="Clear">Clear</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Blocked">Blocked</option>
+            </select>
+            <button type="submit">Update</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+{% endblock %}

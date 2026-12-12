@@ -1,0 +1,12 @@
+body { font-family: Arial; background: #f4f6f9; margin: 0; text-align: left; }
+header, footer { background: #1e293b; color: white; padding: 15px; }
+header a { color: #38bdf8; margin-right: 15px; text-decoration: none; }
+.container { width: 700px; margin: 20px auto; }
+.card { background: white; padding: 15px; margin-bottom: 12px; border: 1px solid #ccc; }
+.badge { padding: 3px 8px; color: white; font-size: 12px; }
+.Clear { background: green; }
+.Maintenance { background: orange; }
+.Blocked { background: red; }
+.alert { padding: 10px; background: #e0f2fe; margin-bottom: 12px; }
+input, select, textarea { width: 95%; padding: 8px; margin: 5px 0 10px 0; }
+button { background: #2563eb; color: white; border: none; padding: 8px 14px; cursor: pointer; }
