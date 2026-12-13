@@ -5,7 +5,7 @@ from routes.auth import auth_bp
 from routes.tracks import tracks_bp
 
 app = Flask(__name__)
-app.secret_key = "@rabbit777"
+app.secret_key = "@railway777"
 
 app.register_blueprint(auth_bp)
 app.register_blueprint(tracks_bp)
